@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-093312-371A-LogarithmicBoundForTheGenericInjectivityIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $D\\ge 2$ and $2\\le d\\le D^2$, let $L$ be a $d$-dimensional complex linear subspace of $M_D(\\mathbb C)$. For each positive integer $k$, set\n$$\nL^k=\\operatorname{span}_{\\mathbb C}\\{X_1\\cdots X_k:X_1,\\ldots,X_k\\in L\\}.\n$$\nLet $GC_{D,d}$ be the least positive $k$ for which $L^k=M_D(\\mathbb C)$ on a nonempty Zariski-open subset of the Grassmannian of $d$-dimensional subspaces of $M_D(\\mathbb C)$.\n\nThe conjecture in the original preprint asserts a logarithmic upper bound on $GC_{D,d}$ as $D$ grows. Show that there are a real constant $C>0$ and an integer $D_0\\ge 2$ such that\n$$\nGC_{D,d}\\le C\\log D\n\\qquad\\text{for all }D\\ge D_0\\text{ and }2\\le d\\le D^2.\n$$",
+          "title": "Logarithmic bound for the generic injectivity index",
+          "value": "The target bounds the length at which products of a generic matrix subspace first span the full matrix algebra. The length grows at most logarithmically in the matrix size."
+        },
+        "zh": {
+          "statement": "设 $D\\ge 2$ 和 $2\\le d\\le D^2$ 为整数，$L$ 是 $M_D(\\mathbb C)$ 中的 $d$ 维复线性子空间。对每个正整数 $k$，定义\n$$\nL^k=\\operatorname{span}_{\\mathbb C}\\{X_1\\cdots X_k:X_1,\\ldots,X_k\\in L\\}.\n$$\n在 $M_D(\\mathbb C)$ 的 $d$ 维子空间所组成的格拉斯曼簇上，使等式 $L^k=M_D(\\mathbb C)$ 在某个非空 Zariski 开集上成立的最小正整数 $k$，记为 $GC_{D,d}$。\n\n预印本原文猜想，当 $D$ 增长时，$GC_{D,d}$ 有对数上界。证明存在实常数 $C>0$ 和整数 $D_0\\ge 2$，使得\n$$\nGC_{D,d}\\le C\\log D\n\\qquad\\text{对所有 }D\\ge D_0\\text{ 和 }2\\le d\\le D^2\\text{ 成立。}\n$$",
+          "title": "泛型注入指数的对数上界",
+          "value": "本题给出泛型矩阵子空间的等长乘积首次张成全矩阵代数所需长度的上界。该长度至多随矩阵阶数对数增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adam Czapliński",
+          "Mateusz Michałek",
+          "Tim Seynnaeve"
+        ],
+        "locator": "Section Three, subsection One, Remark Three dot Four, printed page nine of the original preprint. Section Three, subsection Four restates the index using matrix tuples.",
+        "path": "README.md",
+        "prior_credit": "Czapliński, Michałek, and Seynnaeve explicitly conjectured the logarithmic bound. Jia and Capel subsequently proved a logarithmic generic quantum Wielandt bound.",
+        "revision": "f0d6221a8419891b42afad2c61624811adbaa238",
+        "sha256": "1b70f4005533ccbd23ae51ed5a8fcaa81b8d0df98fd375b3a127a47f05d14595"
+      },
+      "state": "preparing",
+      "target_digest": "164a88171875143172bf409df282ea71e2adf6d2ec43ece79fe3bd2c70e7e091"
+    }
+  }
 }
