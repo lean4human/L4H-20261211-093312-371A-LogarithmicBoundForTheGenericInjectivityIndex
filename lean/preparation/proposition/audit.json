@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The theorem quantifies over positive k. At k = 1 the product span is L.",
+      "clause": "english-exact-length-span",
+      "conclusion": "The displayed product span equals fullSpan, with the top submodule equal to the full matrix space.",
+      "definitions": "For L = span(A), each basis word belongs to L^k. Expanding each of k arbitrary elements of L by multilinearity gives the converse inclusion. List.ofFn forms the factors in index order and List.prod multiplies in that order.",
+      "dependencies": "Uses distributivity over finite sums and complex bilinearity of matrix multiplication.",
+      "hypotheses": "Matrices are square and complex. The full tuple required by the target is linearly independent, so its span has dimension d.",
+      "nonvacuity": "There are d^k words, so full span requires d^k ≥ D².",
+      "quantifiers": "For each fixed D, d, k and tuple A, the range goes over every ordered word w from Fin k to Fin d.",
+      "scope_and_credit": "The definition of L^k immediately before Definition 3.3 in arXiv:1904.07563v1, printed p. 9, uses all products of k matrices in L.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 取正值。d = D² 时取一组矩阵基和 k = 1。",
+      "clause": "chinese-exact-length-span",
+      "conclusion": "恰有 k 个因子的乘积张成全空间对应 fullSpan 中的等式。",
+      "definitions": "中文与英文的公式逐字相同。把乘积中每个 Xᵢ 按 A 展开，所得张成与 Lean 中的矩阵字张成相同。",
+      "dependencies": "使用矩阵乘法的多线性展开和向量空间的张成。",
+      "hypotheses": "复数域及 D 阶方阵在 Matrix (Fin D) (Fin D) ℂ 中对应。线性无关性确保 L 的维数为 d。",
+      "nonvacuity": "d^k < D² 时矩阵字数不足。满张成要求秩为 D²。",
+      "quantifiers": "每个正整数 k 单独定义一次乘积子空间。Fin k → Fin d 遍历全部有序矩阵字。",
+      "scope_and_credit": "这与 2019 年初版第 9 页 Definition 3.3 前的幂定义一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = D² the Grassmannian has one point and the rank criterion still applies.",
+      "clause": "english-generic-index",
+      "conclusion": "A point of the nonempty open set supplies a basis witness, and a witness makes the open locus nonempty. A bounded witness gives an upper bound on the minimum. The minimum itself gives a witness for the converse.",
+      "definitions": "On each Grassmannian chart take the regular basis in echelon coordinates. The k-word coordinate matrix has polynomial entries and full rank is the union of the nonvanishing loci of its D²-minors. The condition is invariant under basis change.",
+      "dependencies": "Grassmannian affine charts and polynomial rank loci. Irreducibility makes a nonempty open locus dense.",
+      "hypotheses": "The tuples are bases of d-planes by LinearIndependent ℂ A. The Grassmannian is defined for the given 2 ≤ d ≤ D².",
+      "nonvacuity": "A witness is required for each admissible D and d. A rank-deficient tuple cannot serve as the required Lean witness.",
+      "quantifiers": "At fixed D, d and k, existence of an independent witness is equivalent to the existence of a nonempty Zariski-open locus of full-span planes. The minimum over admissible positive k then satisfies the bound exactly when a qualifying k exists below it.",
+      "scope_and_credit": "Remark 3.4 defines the generic index via subspaces. Section 3.4, printed p. 15 immediately after Theorem 3.26, recalls the definition with tuples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = D² 时唯一的子空间是整个全矩阵代数。",
+      "clause": "chinese-generic-index",
+      "conclusion": "从开集中选一点并取基可得 A。从 A 得到非空开集。满足界的 k 与最小值满足同一上界等价。",
+      "definitions": "格拉斯曼簇各图上的矩阵字坐标是多项式。D² 阶子式至少一个非零给出满张成开集。",
+      "dependencies": "使用局部正规基、子式开条件以及正整数的最小元。",
+      "hypotheses": "A 是 d 维子空间的一组基。更换基保持恰长乘积的张成。",
+      "nonvacuity": "复格拉斯曼簇非空且不可约。若有见证，所得开集非空且稠密。",
+      "quantifiers": "先固定 D、d、k。非空 Zariski 开集与在该长度存在一个线性无关的满张成矩阵组等价。上界量化的是满足条件的最小正整数。",
+      "scope_and_credit": "2019 年初版第 9 页 Remark 3.4 与第 15 页 §3.4 分别对应子空间版本与元组版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The theorem covers d = 2 and d = D². An eventual bound only requires D ≥ D₀.",
+      "clause": "english-uniform-logarithmic-bound",
+      "conclusion": "The inequality for the least positive generic length is equivalent to the bounded-witness proposition by the rank-locus argument.",
+      "definitions": "Real.log is the natural logarithm and the coercions put the comparison in ℝ.",
+      "dependencies": "Extension of any independent pair to d linearly independent matrices preserves its word span at the same k. This supplies uniformity even from a bound at fixed d = 2.",
+      "hypotheses": "C > 0, integer D₀ ≥ 2, integer D ≥ D₀, and integer 2 ≤ d ≤ D² all appear explicitly.",
+      "nonvacuity": "For every D ≥ D₀ the dimension range contains d = 2. The later theorem supplies positive-length witnesses.",
+      "quantifiers": "C and D₀ are chosen once, before the universal D and d. Each eligible D and d may have its own positive k and independent tuple.",
+      "scope_and_credit": "Remark 3.4, p. 9, states O(log(D)) and explicitly mentions finding one pair. The frozen explicit uniform formulation is equivalent by the d = 2 argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 2 可用作全范围的起点，d = D² 包含在内。D = 2 对应允许的最小阈值。",
+      "clause": "chinese-uniform-logarithmic-bound",
+      "conclusion": "在这个范围内，最小泛型长度至多 C log D 等价于存在不超过该界的正长度及其满张成矩阵组。",
+      "definitions": "中文的 C、D₀、GC_{D,d} 及自然对数与英文一致。Lean 以实值比较式和满张成见证表达此上界。",
+      "dependencies": "使用非空 Zariski 开条件与基延拓。矩阵代数的复维数是 D²。",
+      "hypotheses": "两种语言均要求 C > 0、D₀ ≥ 2、D ≥ D₀ 以及 2 ≤ d ≤ D²。",
+      "nonvacuity": "两个维数端点均实际出现。取 d = D² 时 k = 1。",
+      "quantifiers": "先存在同一 C 和 D₀，再对所有合格的 D、d 选取 k 与 A。中英文的量词顺序一致。",
+      "scope_and_credit": "与 Remark 3.4 的猜想范围相符。2024 年 v3 的 Theorem 1 完整解决该上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For D > 1 a one-dimensional subspace has powers of dimension at most one, as recorded in the assumptions.",
+      "clause": "rank-and-dimension-extension",
+      "conclusion": "The least generic length cannot increase under the dimension extension. The assertion for every fixed d ≥ 2 implies the assertion for d = 2, hence the uniform upper bound.",
+      "definitions": "Rank of the matrix with word-coordinate columns is D² exactly when one D²-minor is nonzero. Each original word remains a word in the extended basis.",
+      "dependencies": "Uses polynomial minors, basis extension, and inclusion of spans of exact-length words.",
+      "hypotheses": "The ambient dimension is D², so every independent pair can extend to each 2 ≤ d ≤ D².",
+      "nonvacuity": "The d = 2 case is included and its witness can realize every allowed larger d.",
+      "quantifiers": "For each D, select a length and a pair at d = 2. Then extend to each allowed dimension d at that same length.",
+      "scope_and_credit": "The pair argument is motivated explicitly in Remark 3.4. The frozen bilingual assumptions give the same linear-algebraic reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "D = 2 时可以直接使用该估计。正长度约束也排除了空字。",
+      "clause": "chinese-natural-logarithm",
+      "conclusion": "对数底的转换可吸收到 C 中。二元组的长度界 2⌈log₂ D⌉ ≤ (4/ln 2) ln D 对 D ≥ 2 成立。",
+      "definitions": "中文假设规定 log 为自然对数，对应 Lean 的 Real.log。英文假设作相同约定。",
+      "dependencies": "使用实数对数换底公式及 x ≥ 1 时 ⌈x⌉ ≤ 2x。",
+      "hypotheses": "D ≥ D₀ ≥ 2，故 log D 为正。k 被转为实数比较。",
+      "nonvacuity": "选 C = 4/ln 2, D₀ = 2 可满足后续定理给出的长度界。",
+      "quantifiers": "在每个允许的 D 与 d，选择一个正整数 k，实值上界使用同一个全局 C。",
+      "scope_and_credit": "2019 年初版给出对数阶猜想。2024 年 v3 §4 的 Eq. (5) 采用以生成元个数为底的对数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e4645b896a24f82fd27bd308d2d22dbdc0e911e6c91cb871c6d3ea4843aa1a63",
+  "repository": "lean4human/L4H-20261211-093312-371A-LogarithmicBoundForTheGenericInjectivityIndex",
+  "reviewer_operation": "site-review-ESGhVuT1Gum40GA2fDWXuGFhSPmuq91bRsMrP6r5SEc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both indexed originals are complete PDFs. The v1 and v3 identifiers, authors, printed locators, and relevant statements were read from text extracted directly from those PDFs. Each extracted text matched the indexed transcription byte for byte. All four SHA-256 checks matched. The original p. 9 text defines the power as a span of products of k matrices, defines the generic minimum, gives O(D) as an earlier bound, and explicitly conjectures O(log(D)). The tuple restatement on p. 15 and the basis-independent rank locus justify the frozen Grassmannian and witness formulations. Jia–Capel v3, §4 Theorem 1 and Eq. (5), printed pp. 8–10, prove the generic upper bound 2⌈log_g n⌉ using a nonzero determinant of exact-length words. The proof cites Klep–Špenko 2016, reference [1], for construction of the words. The independent tuples form a nonempty Zariski-open set and intersect the open locus where the determinant is nonzero. With n = D and g = 2, extend a witness to d independent matrices. Then 2⌈log₂ D⌉ ≤ (4/ln 2) ln D for D ≥ 2. This resolves the full frozen upper-bound target with D₀ = 2 and C = 4/ln 2. Word counting gives the separate lower bound ⌈log_d(D²)⌉, yielding logarithmic order at each fixed d ≥ 2. The two bounds can differ and the packet gives no verified exact formula for the minimum at all pairs (D,d).",
+  "source_digest": "07d56c43138fd7fb127edc4fafbbc7570a9f5411b7fbcd4a001f533034ae40d8",
+  "target_id": "proposition"
+}

@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $D\\ge 2$ and $2\\le d\\le D^2$, let $L$ be a $d$-dimensional complex linear subspace of $M_D(\\mathbb C)$. For each positive integer $k$, set\n$$\nL^k=\\operatorname{span}_{\\mathbb C}\\{X_1\\cdots X_k:X_1,\\ldots,X_k\\in L\\}.\n$$",
+      "id": "english-exact-length-span",
+      "lean_fragment": "  let fullSpan := fun (D d k : ℕ) (A : Fin d → Matrix (Fin D) (Fin D) ℂ) =>\n    Submodule.span ℂ\n      (Set.range fun w : Fin k → Fin d =>\n        (List.ofFn fun i : Fin k => A (w i)).prod) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $D\\ge 2$ 和 $2\\le d\\le D^2$ 为整数，$L$ 是 $M_D(\\mathbb C)$ 中的 $d$ 维复线性子空间。对每个正整数 $k$，定义\n$$\nL^k=\\operatorname{span}_{\\mathbb C}\\{X_1\\cdots X_k:X_1,\\ldots,X_k\\in L\\}.\n$$",
+      "id": "chinese-exact-length-span",
+      "lean_fragment": "  let fullSpan := fun (D d k : ℕ) (A : Fin d → Matrix (Fin D) (Fin D) ℂ) =>\n    Submodule.span ℂ\n      (Set.range fun w : Fin k → Fin d =>\n        (List.ofFn fun i : Fin k => A (w i)).prod) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $GC_{D,d}$ be the least positive $k$ for which $L^k=M_D(\\mathbb C)$ on a nonempty Zariski-open subset of the Grassmannian of $d$-dimensional subspaces of $M_D(\\mathbb C)$.",
+      "id": "english-generic-index",
+      "lean_fragment": "          ∃ k : ℕ, 0 < k ∧ (k : ℝ) ≤ C * Real.log (D : ℝ) ∧\n            ∃ A : Fin d → Matrix (Fin D) (Fin D) ℂ,\n              LinearIndependent ℂ A ∧ fullSpan D d k A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "在 $M_D(\\mathbb C)$ 的 $d$ 维子空间所组成的格拉斯曼簇上，使等式 $L^k=M_D(\\mathbb C)$ 在某个非空 Zariski 开集上成立的最小正整数 $k$，记为 $GC_{D,d}$。",
+      "id": "chinese-generic-index",
+      "lean_fragment": "          ∃ k : ℕ, 0 < k ∧ (k : ℝ) ≤ C * Real.log (D : ℝ) ∧\n            ∃ A : Fin d → Matrix (Fin D) (Fin D) ℂ,\n              LinearIndependent ℂ A ∧ fullSpan D d k A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture in the original preprint asserts a logarithmic upper bound on $GC_{D,d}$ as $D$ grows. Show that there are a real constant $C>0$ and an integer $D_0\\ge 2$ such that\n$$\nGC_{D,d}\\le C\\log D\n\\qquad\\text{for all }D\\ge D_0\\text{ and }2\\le d\\le D^2.\n$$",
+      "id": "english-uniform-logarithmic-bound",
+      "lean_fragment": "  ∃ C : ℝ, 0 < C ∧\n    ∃ D₀ : ℕ, 2 ≤ D₀ ∧\n      ∀ D : ℕ, D₀ ≤ D →\n        ∀ d : ℕ, 2 ≤ d → d ≤ D ^ 2 →\n          ∃ k : ℕ, 0 < k ∧ (k : ℝ) ≤ C * Real.log (D : ℝ) ∧\n            ∃ A : Fin d → Matrix (Fin D) (Fin D) ℂ,\n              LinearIndependent ℂ A ∧ fullSpan D d k A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "预印本原文猜想，当 $D$ 增长时，$GC_{D,d}$ 有对数上界。证明存在实常数 $C>0$ 和整数 $D_0\\ge 2$，使得\n$$\nGC_{D,d}\\le C\\log D\n\\qquad\\text{对所有 }D\\ge D_0\\text{ 和 }2\\le d\\le D^2\\text{ 成立。}\n$$",
+      "id": "chinese-uniform-logarithmic-bound",
+      "lean_fragment": "  ∃ C : ℝ, 0 < C ∧\n    ∃ D₀ : ℕ, 2 ≤ D₀ ∧\n      ∀ D : ℕ, D₀ ≤ D →\n        ∀ d : ℕ, 2 ≤ d → d ≤ D ^ 2 →\n          ∃ k : ℕ, 0 < k ∧ (k : ℝ) ≤ C * Real.log (D : ℝ) ∧\n            ∃ A : Fin d → Matrix (Fin D) (Fin D) ℂ,\n              LinearIndependent ℂ A ∧ fullSpan D d k A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\log$ is the natural logarithm and products have exactly $k$ factors. The full-span condition holds exactly when the matrix of word coordinates has a nonzero minor of order $D^2$. If there are fewer than $D^2$ word columns, no such minor exists. Thus, for a given length, one linearly independent tuple witnessing full span suffices to prove the generic condition. This gives the witness formulation in the Lean target. Any two-dimensional witness extends to each permitted larger dimension by inclusion of subspaces. Consequently the bound with constants uniform in $d$ is equivalent to the bound for $d=2$, and also to a logarithmic upper bound for each fixed $d\\ge 2$. When $D>1$, a one-dimensional subspace has powers of dimension at most one.",
+      "id": "rank-and-dimension-extension",
+      "lean_fragment": "      ∀ D : ℕ, D₀ ≤ D →\n        ∀ d : ℕ, 2 ≤ d → d ≤ D ^ 2 →\n          ∃ k : ℕ, 0 < k ∧ (k : ℝ) ≤ C * Real.log (D : ℝ) ∧\n            ∃ A : Fin d → Matrix (Fin D) (Fin D) ℂ,\n              LinearIndependent ℂ A ∧ fullSpan D d k A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这里 $\\log$ 表示自然对数，乘积恰有 $k$ 个因子。把各矩阵字的坐标排成列，满张成当且仅当这个矩阵至少有一个非零的 $D^2$ 阶子式。如果字列数少于 $D^2$，则不存在这样的子式。因此在指定长度上，一个线性无关且满张成的矩阵组就足以推出泛型结论。Lean 目标采用这个存在性表述。包含某个二维见证的任一允许维数的子空间在同一长度也满张成。因此，对 $d$ 一致的上界等价于 $d=2$ 时的上界，也等价于对每个固定 $d\\ge 2$ 都有对数上界。当 $D>1$ 时，一维子空间的各次幂维数至多为一。",
+      "id": "chinese-natural-logarithm",
+      "lean_fragment": "          ∃ k : ℕ, 0 < k ∧ (k : ℝ) ≤ C * Real.log (D : ℝ) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6b1a0bf91080a7e5412fa1f83d99df2661717621",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the logarithmic upper bound with constants uniform in the subspace dimension. Its independent-tuple witness formulation encodes the upper bound on the least generic length through polynomial minors.",
+      "credit": "Adam Czapliński, Mateusz Michałek and Tim Seynnaeve formulated the conjecture in arXiv:1904.07563v1, Remark 3.4. Yifan Jia and Ángela Capel gave a theorem proving the bound in arXiv:2301.08241v3, Theorem 1, adapting the equal-length word construction of I. Klep and Š. Špenko cited as reference [1].",
+      "motivation": "For a uniform matrix product state, exact-length products of its matrices spanning the full matrix algebra are the algebraic injectivity condition. The generic index measures the first length where this holds on a nonempty Zariski-open set.",
+      "statement": "For integers $D\\ge 2$ and $2\\le d\\le D^2$, let $L$ be a $d$-dimensional complex linear subspace of $M_D(\\mathbb C)$. For each positive integer $k$, set\n$$\nL^k=\\operatorname{span}_{\\mathbb C}\\{X_1\\cdots X_k:X_1,\\ldots,X_k\\in L\\}.\n$$\nLet $GC_{D,d}$ be the least positive $k$ for which $L^k=M_D(\\mathbb C)$ on a nonempty Zariski-open subset of the Grassmannian of $d$-dimensional subspaces of $M_D(\\mathbb C)$.\n\nThe conjecture in the original preprint asserts a logarithmic upper bound on $GC_{D,d}$ as $D$ grows. Show that there are a real constant $C>0$ and an integer $D_0\\ge 2$ such that\n$$\nGC_{D,d}\\le C\\log D\n\\qquad\\text{for all }D\\ge D_0\\text{ and }2\\le d\\le D^2.\n$$",
+      "title": "Logarithmic bound for the generic injectivity index"
+    },
+    "zh": {
+      "contribution": "冻结题面要求对允许的子空间维数一致的对数上界。Lean 以一个线性无关的满张成矩阵组表示相应长度上的泛型条件，等价性来自多项式子式。",
+      "credit": "Adam Czapliński、Mateusz Michałek 与 Tim Seynnaeve 在 arXiv:1904.07563v1 的 Remark 3.4 提出猜想。Yifan Jia 与 Ángela Capel 在 arXiv:2301.08241v3 的 Theorem 1 给出证明，并注明等长矩阵字构造来自 I. Klep 与 Š. Špenko 的文献 [1]。",
+      "motivation": "均匀矩阵乘积态的注入性可用等长矩阵乘积是否张成全矩阵代数来刻画。泛型注入指数记录该条件在非空 Zariski 开集上首次成立的长度。",
+      "statement": "设 $D\\ge 2$ 和 $2\\le d\\le D^2$ 为整数，$L$ 是 $M_D(\\mathbb C)$ 中的 $d$ 维复线性子空间。对每个正整数 $k$，定义\n$$\nL^k=\\operatorname{span}_{\\mathbb C}\\{X_1\\cdots X_k:X_1,\\ldots,X_k\\in L\\}.\n$$\n在 $M_D(\\mathbb C)$ 的 $d$ 维子空间所组成的格拉斯曼簇上，使等式 $L^k=M_D(\\mathbb C)$ 在某个非空 Zariski 开集上成立的最小正整数 $k$，记为 $GC_{D,d}$。\n\n预印本原文猜想，当 $D$ 增长时，$GC_{D,d}$ 有对数上界。证明存在实常数 $C>0$ 和整数 $D_0\\ge 2$，使得\n$$\nGC_{D,d}\\le C\\log D\n\\qquad\\text{对所有 }D\\ge D_0\\text{ 和 }2\\le d\\le D^2\\text{ 成立。}\n$$",
+      "title": "泛型注入指数的对数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-093312-371A-LogarithmicBoundForTheGenericInjectivityIndex",
+  "review_scope": {
+    "boundary_cases": "Both d = 2 and d = D² are included. At d = D² one has GC_{D,d} = 1. For D > 1, d = 1 cannot give full span, and is outside the stated range. The theorem has k ≥ 1.",
+    "correspondence": {
+      "conclusion": "Some C > 0 and D₀ ≥ 2 work for all D ≥ D₀ and all allowed d. The minimum of the positive generic lengths is at most C ln D exactly when at least one such length is at most C ln D.",
+      "correspondence": "Multilinearity identifies basis-word span with L^k. In Grassmannian charts the rank-D² locus is Zariski open and basis independent. A basis witness gives a point in that locus, and a point in the locus gives a basis witness.",
+      "definitions": "The source defines powers as spans of products of exactly k complex matrices in L and the index as the least generic full-span length. The two frozen languages use the same formulas. The target takes the span of products of length-k words over a basis.",
+      "hypotheses": "The ambient algebra is M_D(ℂ), D ≥ D₀ ≥ 2, and the d-dimensional planes have 2 ≤ d ≤ D². The Lean witness is linearly independent to ensure dimension d.",
+      "reviewer": "site-review-ESGhVuT1Gum40GA2fDWXuGFhSPmuq91bRsMrP6r5SEc",
+      "scope": "The explicit uniform form and the fixed-d reading of the source have the same mathematical strength, since d = 2 is included and each independent pair extends to every allowed d while retaining its words. The registration kind open-question is read as the historical source form. The upper bound has since been solved.",
+      "source_statement": "Czapliński, Michałek and Seynnaeve, arXiv:1904.07563v1 (16 Apr 2019), §3.1, printed p. 9, Remark 3.4, conjecture that GC_{D,d} is O(log(D)). Section 3.4, printed p. 15, restates the index using generic tuples immediately after Theorem 3.26."
+    },
+    "dependencies": "Linear algebra, polynomial minors on Grassmannian charts and basis extension justify equivalence. Jia–Capel §4 Theorem 1 and its equal-length word determinant proof resolve the bound. The frozen file imports Mathlib. This is a source and statement review.",
+    "domains": "Natural dimensions and lengths, complex square matrices of size D, and a real upper bound. The Grassmannian is over ℂ. Real.log denotes the natural logarithm.",
+    "nonvacuity": "For each D ≥ D₀ ≥ 2 the range contains d = 2. Full span forces d^k ≥ D². The later theorem supplies witnesses for the whole range and a common C can be taken as 4/ln 2.",
+    "preparer": "site-publication-6b1a0bf91080a7e5412fa1f83d99df2661717621",
+    "reviewer": "site-review-ESGhVuT1Gum40GA2fDWXuGFhSPmuq91bRsMrP6r5SEc",
+    "source_sha256": "07d56c43138fd7fb127edc4fafbbc7570a9f5411b7fbcd4a001f533034ae40d8",
+    "target_digest": "164a88171875143172bf409df282ea71e2adf6d2ec43ece79fe3bd2c70e7e091"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adam Czapliński",
+      "Mateusz Michałek",
+      "Tim Seynnaeve"
+    ],
+    "locator": "Section Three, subsection One, Remark Three dot Four, printed page nine of the original preprint. Section Three, subsection Four restates the index using matrix tuples.",
+    "path": "README.md",
+    "prior_credit": "Czapliński, Michałek, and Seynnaeve explicitly conjectured the logarithmic bound. Jia and Capel subsequently proved a logarithmic generic quantum Wielandt bound.",
+    "revision": "6b1a0bf91080a7e5412fa1f83d99df2661717621",
+    "sha256": "07d56c43138fd7fb127edc4fafbbc7570a9f5411b7fbcd4a001f533034ae40d8"
+  },
+  "source_digest": "07d56c43138fd7fb127edc4fafbbc7570a9f5411b7fbcd4a001f533034ae40d8",
+  "sources": {
+    "README.md": {
+      "sha256": "07d56c43138fd7fb127edc4fafbbc7570a9f5411b7fbcd4a001f533034ae40d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let fullSpan := fun (D d k : ℕ) (A : Fin d → Matrix (Fin D) (Fin D) ℂ) =>\n    Submodule.span ℂ\n      (Set.range fun w : Fin k → Fin d =>\n        (List.ofFn fun i : Fin k => A (w i)).prod) = ⊤\n  ∃ C : ℝ, 0 < C ∧\n    ∃ D₀ : ℕ, 2 ≤ D₀ ∧\n      ∀ D : ℕ, D₀ ≤ D →\n        ∀ d : ℕ, 2 ≤ d → d ≤ D ^ 2 →\n          ∃ k : ℕ, 0 < k ∧ (k : ℝ) ≤ C * Real.log (D : ℝ) ∧\n            ∃ A : Fin d → Matrix (Fin D) (Fin D) ℂ,\n              LinearIndependent ℂ A ∧ fullSpan D d k A\n",
+    "state": "preparing",
+    "target_digest": "164a88171875143172bf409df282ea71e2adf6d2ec43ece79fe3bd2c70e7e091"
+  },
+  "target_id": "proposition"
+}
